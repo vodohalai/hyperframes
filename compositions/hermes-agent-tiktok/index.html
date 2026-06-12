@@ -4,8 +4,6 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1080, height=1920" />
     <title>Hermes Agent — Tự động hoá bán hàng &amp; chăm sóc khách hàng</title>
-    <!-- Fonts: IBM Plex Mono is auto-resolved by the compiler.
-         Outfit and Nunito are bundled canonical fonts — no Google Fonts needed. -->
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@hyperframes/shader-transitions@0.6.91/dist/index.global.js"></script>
     <style>
@@ -16,7 +14,6 @@
         background: #050A14;
       }
 
-      /* ── Scene containers ── */
       .scene {
         position: absolute; top: 0; left: 0;
         width: 1080px; height: 1920px;
@@ -28,7 +25,6 @@
         opacity: 0; z-index: 2;
       }
 
-      /* ── TikTok safe zone wrapper ── */
       .safe {
         width: 100%; height: 100%;
         padding: 160px 120px 320px;
@@ -36,9 +32,7 @@
         box-sizing: border-box;
       }
 
-      /* ═══════════════════════════════
-         SCENE 1 — HOOK
-      ═══════════════════════════════ */
+      /* ═══ SCENE 1 — HOOK ═══ */
       .s1-content { justify-content: center; gap: 32px; position: relative; z-index: 2; }
       .s1-eyebrow {
         font-family: "IBM Plex Mono", monospace;
@@ -75,27 +69,27 @@
         height: 2px; background: rgba(0,255,229,0.15);
         z-index: 1; top: 10%;
       }
+      /* Clock SVG — large, decorative, bottom-right */
+      #s1-clock {
+        position: absolute; right: 40px; bottom: 260px;
+        width: 580px; height: 580px;
+        z-index: 1; opacity: 0;
+      }
 
-      /* ═══════════════════════════════
-         SCENE 2 — PROBLEMS
-      ═══════════════════════════════ */
-      .s2-content { justify-content: center; gap: 40px; position: relative; z-index: 2; }
+      /* ═══ SCENE 2 — PROBLEMS ═══ */
+      .s2-content { justify-content: center; gap: 36px; position: relative; z-index: 2; }
       .s2-header {
         font-family: "IBM Plex Mono", monospace;
         font-size: 22px; font-weight: 700; color: #FF2D7A;
         letter-spacing: 0.15em; text-transform: uppercase;
       }
       .s2-rule { width: 0; height: 3px; background: #FF2D7A; }
-      .s2-list { list-style: none; display: flex; flex-direction: column; gap: 36px; }
-      .s2-item { display: flex; align-items: flex-start; gap: 28px; }
-      .s2-bullet {
-        font-family: "IBM Plex Mono", monospace;
-        font-size: 28px; font-weight: 700; color: #00FFE5;
-        flex-shrink: 0; margin-top: 4px;
-      }
+      .s2-list { list-style: none; display: flex; flex-direction: column; gap: 32px; }
+      .s2-item { display: flex; align-items: center; gap: 24px; }
+      .s2-icon { width: 80px; height: 80px; flex-shrink: 0; }
       .s2-text {
         font-family: "Nunito", sans-serif;
-        font-size: 42px; font-weight: 500; line-height: 1.3; color: #F0F0FF;
+        font-size: 40px; font-weight: 500; line-height: 1.3; color: #F0F0FF;
       }
       .s2-mono-label {
         font-family: "IBM Plex Mono", monospace;
@@ -110,9 +104,7 @@
         background-size: 60px 60px;
       }
 
-      /* ═══════════════════════════════
-         SCENE 3 — PIVOT
-      ═══════════════════════════════ */
+      /* ═══ SCENE 3 — PIVOT ═══ */
       .s3-content { justify-content: center; gap: 28px; position: relative; z-index: 2; }
       .s3-pre {
         font-family: "IBM Plex Mono", monospace;
@@ -125,10 +117,14 @@
         letter-spacing: -0.04em; color: #F0F0FF;
       }
       .s3-line { width: 0; height: 4px; background: #1AFFB2; }
+      /* Large arrow SVG */
+      #s3-arrow-svg {
+        position: absolute; left: 0; bottom: 220px;
+        width: 1080px; height: 400px;
+        z-index: 1; opacity: 0;
+      }
 
-      /* ═══════════════════════════════
-         SCENE 4 — HERMES REVEAL
-      ═══════════════════════════════ */
+      /* ═══ SCENE 4 — HERMES REVEAL ═══ */
       .s4-content { justify-content: center; gap: 24px; position: relative; z-index: 2; }
       .s4-ai-badge {
         font-family: "IBM Plex Mono", monospace;
@@ -174,11 +170,15 @@
         background: radial-gradient(circle, rgba(0,255,229,0.10) 0%, rgba(0,255,229,0) 65%);
         border-radius: 50%; z-index: 1;
       }
+      /* Neural network SVG */
+      #s4-neural {
+        position: absolute; right: 0; top: 0;
+        width: 520px; height: 900px;
+        z-index: 1; opacity: 0;
+      }
 
-      /* ═══════════════════════════════
-         SCENE 5 — FEATURES
-      ═══════════════════════════════ */
-      .s5-content { justify-content: center; gap: 32px; position: relative; z-index: 2; }
+      /* ═══ SCENE 5 — FEATURES ═══ */
+      .s5-content { justify-content: center; gap: 28px; position: relative; z-index: 2; }
       .s5-header {
         font-family: "IBM Plex Mono", monospace;
         font-size: 22px; font-weight: 700; color: #00FFE5;
@@ -186,20 +186,22 @@
       }
       .s5-rule { width: 0; height: 3px; background: #00FFE5; }
       .s5-feature-card {
-        display: flex; align-items: flex-start; gap: 24px;
-        padding: 28px 32px;
+        display: flex; align-items: center; gap: 20px;
+        padding: 24px 28px;
         background: rgba(13,27,42,0.8);
         border: 2px solid rgba(0,255,229,0.15);
         border-radius: 12px;
       }
+      .s5-card-icon { width: 72px; height: 72px; flex-shrink: 0; }
+      .s5-card-body { flex: 1; display: flex; flex-direction: column; gap: 4px; }
       .s5-card-num {
         font-family: "IBM Plex Mono", monospace;
-        font-size: 48px; font-weight: 700; color: #7C3AED;
-        line-height: 1; flex-shrink: 0; width: 72px;
+        font-size: 18px; font-weight: 700; color: #7C3AED;
+        line-height: 1; letter-spacing: 0.1em;
       }
       .s5-card-text {
         font-family: "Nunito", sans-serif;
-        font-size: 38px; font-weight: 500; color: #F0F0FF; line-height: 1.3;
+        font-size: 36px; font-weight: 500; color: #F0F0FF; line-height: 1.3;
       }
       .s5-data-lines {
         position: absolute; inset: 0; z-index: 0;
@@ -209,27 +211,33 @@
         );
       }
 
-      /* ═══════════════════════════════
-         SCENE 6 — RESULTS
-      ═══════════════════════════════ */
+      /* ═══ SCENE 6 — RESULTS ═══ */
       .s6-content { justify-content: center; gap: 40px; position: relative; z-index: 2; }
       .s6-header {
         font-family: "IBM Plex Mono", monospace;
         font-size: 22px; font-weight: 700; color: #1AFFB2;
         letter-spacing: 0.15em; text-transform: uppercase;
       }
-      .s6-stats-grid { display: flex; flex-direction: column; gap: 48px; }
-      .s6-stat { display: flex; align-items: center; gap: 32px; }
+      .s6-stats-grid { display: flex; flex-direction: column; gap: 40px; }
+      .s6-stat { display: flex; align-items: center; gap: 24px; }
       .s6-stat-num {
         font-family: "Outfit", sans-serif;
-        font-size: 120px; font-weight: 800;
+        font-size: 112px; font-weight: 800;
         letter-spacing: -0.04em; color: #1AFFB2;
         font-variant-numeric: tabular-nums;
-        line-height: 1; min-width: 320px;
+        line-height: 1; min-width: 300px;
       }
+      .s6-stat-right { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
       .s6-stat-label {
         font-family: "Nunito", sans-serif;
-        font-size: 36px; font-weight: 500; color: #8899BB; line-height: 1.3;
+        font-size: 34px; font-weight: 500; color: #8899BB; line-height: 1.3;
+      }
+      .s6-bar-wrap {
+        display: flex; gap: 6px; align-items: flex-end; height: 36px;
+      }
+      .s6-bar {
+        width: 12px; background: #1AFFB2; border-radius: 3px 3px 0 0;
+        transform-origin: bottom center;
       }
       .s6-source-label {
         font-family: "IBM Plex Mono", monospace;
@@ -242,9 +250,7 @@
           rgba(26,255,178,0.06) 0%, rgba(26,255,178,0) 65%);
       }
 
-      /* ═══════════════════════════════
-         SCENE 7 — CTA (final)
-      ═══════════════════════════════ */
+      /* ═══ SCENE 7 — CTA ═══ */
       .s7-content { justify-content: center; gap: 36px; position: relative; z-index: 2; }
       .s7-eyebrow {
         font-family: "IBM Plex Mono", monospace;
@@ -272,6 +278,13 @@
         background: radial-gradient(ellipse 900px 1400px at 50% 50%,
           rgba(0,255,229,0.08) 0%, rgba(0,255,229,0) 65%);
       }
+      /* Phone mockup SVG */
+      #s7-phone {
+        position: absolute; right: 60px; top: 50%;
+        transform: translateY(-50%);
+        width: 320px; height: 640px;
+        z-index: 1; opacity: 0;
+      }
     </style>
   </head>
   <body>
@@ -284,15 +297,53 @@
       data-height="1920"
     >
 
-      <!-- ═══════════════════════════════
-           SCENE 1: HOOK (0–5.5s)
-           scene1 is VISIBLE by default — no opacity:0
-      ═══════════════════════════════ -->
+      <!-- ═══ SCENE 1: HOOK (0–5.5s) ═══ -->
       <div id="scene1" class="scene">
         <canvas id="s1-canvas" width="1080" height="1920" data-layout-ignore></canvas>
         <div class="s1-glow-outer" data-layout-ignore></div>
         <div class="s1-glow-inner" data-layout-ignore></div>
         <div class="s1-scanline" data-layout-ignore></div>
+
+        <!-- Decorative clock — time being wasted -->
+        <svg id="s1-clock" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" data-layout-ignore>
+          <!-- Outer ring -->
+          <circle cx="150" cy="150" r="145" fill="none" stroke="rgba(0,255,229,0.22)" stroke-width="2"/>
+          <circle cx="150" cy="150" r="128" fill="rgba(0,255,229,0.03)" stroke="rgba(0,255,229,0.08)" stroke-width="1"/>
+          <!-- Dashed inner ring -->
+          <circle cx="150" cy="150" r="115" fill="none" stroke="rgba(255,45,122,0.12)" stroke-width="1" stroke-dasharray="8 6"/>
+          <!-- Hour ticks -->
+          <line x1="150" y1="7"   x2="150" y2="25"  stroke="rgba(0,255,229,0.55)" stroke-width="4"/>
+          <line x1="222" y1="27"  x2="216" y2="38"  stroke="rgba(0,255,229,0.22)" stroke-width="2"/>
+          <line x1="275" y1="78"  x2="266" y2="86"  stroke="rgba(0,255,229,0.22)" stroke-width="2"/>
+          <line x1="293" y1="150" x2="275" y2="150" stroke="rgba(0,255,229,0.55)" stroke-width="4"/>
+          <line x1="275" y1="222" x2="266" y2="214" stroke="rgba(0,255,229,0.22)" stroke-width="2"/>
+          <line x1="222" y1="273" x2="216" y2="262" stroke="rgba(0,255,229,0.22)" stroke-width="2"/>
+          <line x1="150" y1="293" x2="150" y2="275" stroke="rgba(0,255,229,0.55)" stroke-width="4"/>
+          <line x1="78"  y1="273" x2="84"  y2="262" stroke="rgba(0,255,229,0.22)" stroke-width="2"/>
+          <line x1="25"  y1="222" x2="34"  y2="214" stroke="rgba(0,255,229,0.22)" stroke-width="2"/>
+          <line x1="7"   y1="150" x2="25"  y2="150" stroke="rgba(0,255,229,0.55)" stroke-width="4"/>
+          <line x1="25"  y1="78"  x2="34"  y2="86"  stroke="rgba(0,255,229,0.22)" stroke-width="2"/>
+          <line x1="78"  y1="27"  x2="84"  y2="38"  stroke="rgba(0,255,229,0.22)" stroke-width="2"/>
+          <!-- Hour hand group (rotates around center 150,150) -->
+          <g id="s1-hour-g">
+            <line x1="150" y1="150" x2="150" y2="72" stroke="rgba(0,255,229,0.7)" stroke-width="5" stroke-linecap="round"/>
+          </g>
+          <!-- Minute hand group -->
+          <g id="s1-min-g">
+            <line x1="150" y1="150" x2="150" y2="48" stroke="rgba(255,45,122,0.75)" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <!-- Seconds sweep arc (decorative) -->
+          <circle cx="150" cy="150" r="105" fill="none" stroke="rgba(255,45,122,0.18)" stroke-width="2"
+                  stroke-dasharray="659" stroke-dashoffset="659" id="s1-sweep-arc"/>
+          <!-- Center pin -->
+          <circle cx="150" cy="150" r="9" fill="rgba(0,255,229,0.9)"/>
+          <circle cx="150" cy="150" r="4" fill="#050A14"/>
+          <!-- Label -->
+          <text x="150" y="192" text-anchor="middle"
+                font-family="IBM Plex Mono,monospace" font-size="11"
+                fill="rgba(0,255,229,0.3)" letter-spacing="3">WASTED</text>
+        </svg>
+
         <div class="safe s1-content">
           <div class="s1-eyebrow">MỖI NGÀY</div>
           <h1 class="s1-headline">Bạn đang lãng phí<br>bao nhiêu giờ?</h1>
@@ -300,9 +351,7 @@
         </div>
       </div>
 
-      <!-- ═══════════════════════════════
-           SCENE 2: PROBLEMS (5.5–12s)
-      ═══════════════════════════════ -->
+      <!-- ═══ SCENE 2: PROBLEMS (5.5–12s) ═══ -->
       <div id="scene2" class="scene">
         <div class="s2-grid-bg" data-layout-ignore></div>
         <div class="safe s2-content">
@@ -310,15 +359,41 @@
           <div class="s2-rule"></div>
           <ul class="s2-list">
             <li id="s2-p1" class="s2-item">
-              <span class="s2-bullet">●</span>
+              <!-- Phone icon -->
+              <svg class="s2-icon" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="40" cy="40" r="38" fill="rgba(255,45,122,0.12)" stroke="rgba(255,45,122,0.4)" stroke-width="2"/>
+                <path d="M26 26c0-1.1.9-2 2-2h6l3 7-3.5 3.5c2 4 5 7 9 9L46 40l7 3v6c0 1.1-.9 2-2 2-13 0-25-12-25-25z"
+                      fill="rgba(255,45,122,0.9)"/>
+                <!-- Signal waves -->
+                <path d="M52 24c4 4 4 10 0 14" fill="none" stroke="rgba(255,45,122,0.5)" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M56 20c7 7 7 17 0 24" fill="none" stroke="rgba(255,45,122,0.3)" stroke-width="2" stroke-linecap="round"/>
+              </svg>
               <span class="s2-text">Gọi điện &amp; theo dõi thủ công hàng trăm khách</span>
             </li>
             <li id="s2-p2" class="s2-item">
-              <span class="s2-bullet">●</span>
+              <!-- Person disappearing icon -->
+              <svg class="s2-icon" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="40" cy="40" r="38" fill="rgba(255,45,122,0.12)" stroke="rgba(255,45,122,0.4)" stroke-width="2"/>
+                <circle cx="32" cy="28" r="9" fill="rgba(255,45,122,0.8)"/>
+                <path d="M18 58c0-8 6-14 14-14" stroke="rgba(255,45,122,0.8)" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <!-- X mark for "lost" -->
+                <line x1="52" y1="44" x2="66" y2="58" stroke="rgba(255,45,122,0.9)" stroke-width="3.5" stroke-linecap="round"/>
+                <line x1="66" y1="44" x2="52" y2="58" stroke="rgba(255,45,122,0.9)" stroke-width="3.5" stroke-linecap="round"/>
+              </svg>
               <span class="s2-text">Lead tiềm năng bị bỏ quên sau 24 giờ</span>
             </li>
             <li id="s2-p3" class="s2-item">
-              <span class="s2-bullet">●</span>
+              <!-- Overload / lightning icon -->
+              <svg class="s2-icon" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="40" cy="40" r="38" fill="rgba(255,45,122,0.12)" stroke="rgba(255,45,122,0.4)" stroke-width="2"/>
+                <!-- Head outline -->
+                <circle cx="38" cy="30" r="11" fill="none" stroke="rgba(255,45,122,0.7)" stroke-width="2.5"/>
+                <!-- Lightning bolt coming from head = overloaded -->
+                <path d="M46 22l-8 14h8l-8 14" fill="none" stroke="rgba(255,45,122,0.95)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Steam lines -->
+                <line x1="24" y1="18" x2="24" y2="12" stroke="rgba(255,45,122,0.4)" stroke-width="2" stroke-linecap="round"/>
+                <line x1="30" y1="16" x2="30" y2="10" stroke="rgba(255,45,122,0.4)" stroke-width="2" stroke-linecap="round"/>
+              </svg>
               <span class="s2-text">Nhân sự quá tải — doanh thu bị bỏ lỡ</span>
             </li>
           </ul>
@@ -326,10 +401,27 @@
         </div>
       </div>
 
-      <!-- ═══════════════════════════════
-           SCENE 3: PIVOT (12–15s)
-      ═══════════════════════════════ -->
+      <!-- ═══ SCENE 3: PIVOT (12–15s) ═══ -->
       <div id="scene3" class="scene">
+        <!-- Large arrow SVG drawing itself bottom half -->
+        <svg id="s3-arrow-svg" viewBox="0 0 1080 400" xmlns="http://www.w3.org/2000/svg" data-layout-ignore>
+          <!-- Main shaft -->
+          <line id="s3-shaft" x1="60" y1="200" x2="920" y2="200"
+                stroke="rgba(26,255,178,0.35)" stroke-width="6"
+                stroke-linecap="round"
+                stroke-dasharray="860" stroke-dashoffset="860"/>
+          <!-- Arrowhead right -->
+          <polyline id="s3-arrow-head" points="870,140 940,200 870,260"
+                    fill="none" stroke="rgba(26,255,178,0.35)" stroke-width="6"
+                    stroke-linecap="round" stroke-linejoin="round"
+                    stroke-dasharray="170" stroke-dashoffset="170"/>
+          <!-- Decorative dots along shaft -->
+          <circle cx="200"  cy="200" r="5" fill="rgba(26,255,178,0.2)" id="s3-dot1"/>
+          <circle cx="400"  cy="200" r="5" fill="rgba(26,255,178,0.2)" id="s3-dot2"/>
+          <circle cx="600"  cy="200" r="5" fill="rgba(26,255,178,0.2)" id="s3-dot3"/>
+          <circle cx="800"  cy="200" r="5" fill="rgba(26,255,178,0.2)" id="s3-dot4"/>
+        </svg>
+
         <div class="safe s3-content">
           <div class="s3-pre">NHƯNG</div>
           <h2 class="s3-statement">Đã có cách<br>làm khác.</h2>
@@ -337,13 +429,58 @@
         </div>
       </div>
 
-      <!-- ═══════════════════════════════
-           SCENE 4: HERMES REVEAL (15–23s)
-      ═══════════════════════════════ -->
+      <!-- ═══ SCENE 4: HERMES REVEAL (15–23s) ═══ -->
       <div id="scene4" class="scene">
         <canvas id="s4-canvas" width="1080" height="1920" data-layout-ignore></canvas>
         <div class="s4-purple-glow" data-layout-ignore></div>
         <div class="s4-cyan-glow" data-layout-ignore></div>
+
+        <!-- Neural network SVG — decorative right side -->
+        <svg id="s4-neural" viewBox="0 0 520 900" xmlns="http://www.w3.org/2000/svg" data-layout-ignore>
+          <!-- Connection lines (drawn first, behind nodes) -->
+          <!-- Layer 1→2 connections -->
+          <line x1="80"  y1="150" x2="260" y2="100" stroke="rgba(0,255,229,0.12)" stroke-width="1.5"/>
+          <line x1="80"  y1="150" x2="260" y2="300" stroke="rgba(0,255,229,0.12)" stroke-width="1.5"/>
+          <line x1="80"  y1="150" x2="260" y2="500" stroke="rgba(124,58,237,0.10)" stroke-width="1"/>
+          <line x1="80"  y1="450" x2="260" y2="100" stroke="rgba(0,255,229,0.10)" stroke-width="1"/>
+          <line x1="80"  y1="450" x2="260" y2="300" stroke="rgba(0,255,229,0.12)" stroke-width="1.5"/>
+          <line x1="80"  y1="450" x2="260" y2="500" stroke="rgba(0,255,229,0.12)" stroke-width="1.5"/>
+          <line x1="80"  y1="450" x2="260" y2="700" stroke="rgba(124,58,237,0.10)" stroke-width="1"/>
+          <line x1="80"  y1="750" x2="260" y2="300" stroke="rgba(0,255,229,0.08)" stroke-width="1"/>
+          <line x1="80"  y1="750" x2="260" y2="500" stroke="rgba(0,255,229,0.12)" stroke-width="1.5"/>
+          <line x1="80"  y1="750" x2="260" y2="700" stroke="rgba(0,255,229,0.12)" stroke-width="1.5"/>
+          <!-- Layer 2→3 connections -->
+          <line x1="260" y1="100" x2="440" y2="200" stroke="rgba(0,255,229,0.14)" stroke-width="1.5"/>
+          <line x1="260" y1="100" x2="440" y2="600" stroke="rgba(124,58,237,0.08)" stroke-width="1"/>
+          <line x1="260" y1="300" x2="440" y2="200" stroke="rgba(0,255,229,0.14)" stroke-width="1.5"/>
+          <line x1="260" y1="300" x2="440" y2="600" stroke="rgba(0,255,229,0.12)" stroke-width="1.5"/>
+          <line x1="260" y1="500" x2="440" y2="200" stroke="rgba(0,255,229,0.10)" stroke-width="1"/>
+          <line x1="260" y1="500" x2="440" y2="600" stroke="rgba(0,255,229,0.14)" stroke-width="1.5"/>
+          <line x1="260" y1="700" x2="440" y2="200" stroke="rgba(124,58,237,0.08)" stroke-width="1"/>
+          <line x1="260" y1="700" x2="440" y2="600" stroke="rgba(0,255,229,0.12)" stroke-width="1.5"/>
+          <!-- Layer 1 nodes (input) -->
+          <circle cx="80" cy="150" r="14" fill="rgba(0,255,229,0.18)" stroke="rgba(0,255,229,0.5)" stroke-width="2"/>
+          <circle cx="80" cy="450" r="14" fill="rgba(0,255,229,0.18)" stroke="rgba(0,255,229,0.5)" stroke-width="2"/>
+          <circle cx="80" cy="750" r="14" fill="rgba(0,255,229,0.18)" stroke="rgba(0,255,229,0.5)" stroke-width="2"/>
+          <!-- Layer 2 nodes (hidden) -->
+          <circle cx="260" cy="100" r="16" fill="rgba(124,58,237,0.22)" stroke="rgba(124,58,237,0.6)" stroke-width="2.5"/>
+          <circle cx="260" cy="300" r="16" fill="rgba(124,58,237,0.22)" stroke="rgba(124,58,237,0.6)" stroke-width="2.5"/>
+          <circle cx="260" cy="500" r="16" fill="rgba(124,58,237,0.22)" stroke="rgba(124,58,237,0.6)" stroke-width="2.5"/>
+          <circle cx="260" cy="700" r="16" fill="rgba(124,58,237,0.22)" stroke="rgba(124,58,237,0.6)" stroke-width="2.5"/>
+          <!-- Layer 3 nodes (output) — larger, glowing -->
+          <circle cx="440" cy="200" r="22" fill="rgba(0,255,229,0.25)" stroke="rgba(0,255,229,0.7)" stroke-width="3"/>
+          <circle cx="440" cy="200" r="10" fill="rgba(0,255,229,0.6)"/>
+          <circle cx="440" cy="600" r="22" fill="rgba(0,255,229,0.25)" stroke="rgba(0,255,229,0.7)" stroke-width="3"/>
+          <circle cx="440" cy="600" r="10" fill="rgba(0,255,229,0.6)"/>
+          <!-- Pulse rings on output nodes -->
+          <circle cx="440" cy="200" r="35" fill="none" stroke="rgba(0,255,229,0.15)" stroke-width="2" id="s4-pulse1"/>
+          <circle cx="440" cy="600" r="35" fill="none" stroke="rgba(0,255,229,0.15)" stroke-width="2" id="s4-pulse2"/>
+          <!-- Node labels -->
+          <text x="80" y="155"  text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9" fill="rgba(0,255,229,0.6)">IN</text>
+          <text x="440" y="205" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9" fill="rgba(0,255,229,0.8)">AI</text>
+          <text x="440" y="605" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9" fill="rgba(0,255,229,0.8)">AI</text>
+        </svg>
+
         <div class="safe s4-content">
           <div class="s4-ai-badge">AI AGENT</div>
           <div class="s4-hermes-wrap">
@@ -359,59 +496,192 @@
         </div>
       </div>
 
-      <!-- ═══════════════════════════════
-           SCENE 5: FEATURES (23–30s)
-      ═══════════════════════════════ -->
+      <!-- ═══ SCENE 5: FEATURES (23–30s) ═══ -->
       <div id="scene5" class="scene">
         <div class="s5-data-lines" data-layout-ignore></div>
         <div class="safe s5-content">
           <div class="s5-header">TÍNH NĂNG</div>
           <div class="s5-rule"></div>
+
           <div id="s5-f1" class="s5-feature-card">
-            <div class="s5-card-num">01</div>
-            <div class="s5-card-text">Tiếp cận &amp; chăm sóc 24/7 — không cần nhân sự</div>
+            <!-- 24/7 clock icon -->
+            <svg class="s5-card-icon" viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="36" cy="36" r="33" fill="rgba(0,255,229,0.1)" stroke="rgba(0,255,229,0.5)" stroke-width="2.5"/>
+              <line x1="36" y1="36" x2="36" y2="14" stroke="rgba(0,255,229,0.9)" stroke-width="3" stroke-linecap="round"/>
+              <line x1="36" y1="36" x2="50" y2="44" stroke="rgba(0,255,229,0.7)" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="36" cy="36" r="4" fill="rgba(0,255,229,0.9)"/>
+              <text x="36" y="63" text-anchor="middle" font-family="IBM Plex Mono,monospace"
+                    font-size="11" font-weight="700" fill="rgba(0,255,229,0.8)">24/7</text>
+            </svg>
+            <div class="s5-card-body">
+              <div class="s5-card-num">01</div>
+              <div class="s5-card-text">Tiếp cận &amp; chăm sóc 24/7 — không cần nhân sự</div>
+            </div>
           </div>
+
           <div id="s5-f2" class="s5-feature-card">
-            <div class="s5-card-num">02</div>
-            <div class="s5-card-text">AI phân loại &amp; ưu tiên leads tự động</div>
+            <!-- AI funnel icon -->
+            <svg class="s5-card-icon" viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="36" cy="36" r="33" fill="rgba(124,58,237,0.1)" stroke="rgba(124,58,237,0.5)" stroke-width="2.5"/>
+              <!-- Funnel shape -->
+              <path d="M16 18h40l-14 18v18l-12-6V36z" fill="rgba(124,58,237,0.5)" stroke="rgba(167,139,250,0.8)" stroke-width="2" stroke-linejoin="round"/>
+              <!-- Star/AI sparkle -->
+              <circle cx="52" cy="20" r="5" fill="rgba(0,255,229,0.8)"/>
+              <line x1="52" y1="14" x2="52" y2="26" stroke="rgba(0,255,229,0.6)" stroke-width="1.5"/>
+              <line x1="46" y1="20" x2="58" y2="20" stroke="rgba(0,255,229,0.6)" stroke-width="1.5"/>
+            </svg>
+            <div class="s5-card-body">
+              <div class="s5-card-num">02</div>
+              <div class="s5-card-text">AI phân loại &amp; ưu tiên leads tự động</div>
+            </div>
           </div>
+
           <div id="s5-f3" class="s5-feature-card">
-            <div class="s5-card-num">03</div>
-            <div class="s5-card-text">Kết nối Zalo · Facebook · Email · CRM</div>
+            <!-- Connected channels icon -->
+            <svg class="s5-card-icon" viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="36" cy="36" r="33" fill="rgba(0,255,229,0.1)" stroke="rgba(0,255,229,0.5)" stroke-width="2.5"/>
+              <!-- Hub node center -->
+              <circle cx="36" cy="36" r="8" fill="rgba(0,255,229,0.7)" stroke="rgba(0,255,229,0.9)" stroke-width="2"/>
+              <!-- Channel nodes -->
+              <circle cx="36" cy="14" r="7" fill="rgba(255,45,122,0.6)" stroke="rgba(255,45,122,0.9)" stroke-width="2"/>
+              <circle cx="56" cy="48" r="7" fill="rgba(124,58,237,0.6)" stroke="rgba(167,139,250,0.9)" stroke-width="2"/>
+              <circle cx="16" cy="48" r="7" fill="rgba(0,255,229,0.6)" stroke="rgba(0,255,229,0.9)" stroke-width="2"/>
+              <!-- Lines from hub to nodes -->
+              <line x1="36" y1="28" x2="36" y2="21" stroke="rgba(255,45,122,0.5)" stroke-width="2"/>
+              <line x1="43" y1="42" x2="50" y2="44" stroke="rgba(167,139,250,0.5)" stroke-width="2"/>
+              <line x1="29" y1="42" x2="22" y2="44" stroke="rgba(0,255,229,0.5)" stroke-width="2"/>
+            </svg>
+            <div class="s5-card-body">
+              <div class="s5-card-num">03</div>
+              <div class="s5-card-text">Kết nối Zalo · Facebook · Email · CRM</div>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- ═══════════════════════════════
-           SCENE 6: RESULTS (30–34s)
-      ═══════════════════════════════ -->
+      <!-- ═══ SCENE 6: RESULTS (30–34s) ═══ -->
       <div id="scene6" class="scene">
         <div class="s6-radial-bg" data-layout-ignore></div>
         <div class="safe s6-content">
           <div class="s6-header">KẾT QUẢ THỰC TẾ</div>
           <div class="s6-stats-grid">
+
             <div id="s6-stat1" class="s6-stat">
               <div class="s6-stat-num">300%</div>
-              <div class="s6-stat-label">Tăng tỷ lệ<br>chuyển đổi</div>
+              <div class="s6-stat-right">
+                <div class="s6-stat-label">Tăng tỷ lệ<br>chuyển đổi</div>
+                <!-- mini bar chart: 4 bars growing -->
+                <div class="s6-bar-wrap">
+                  <div class="s6-bar" id="s6-b1a" style="height:10px;opacity:0.4;"></div>
+                  <div class="s6-bar" id="s6-b1b" style="height:18px;opacity:0.6;"></div>
+                  <div class="s6-bar" id="s6-b1c" style="height:26px;opacity:0.8;"></div>
+                  <div class="s6-bar" id="s6-b1d" style="height:36px;opacity:1.0;"></div>
+                </div>
+              </div>
             </div>
+
             <div id="s6-stat2" class="s6-stat">
               <div class="s6-stat-num">80%</div>
-              <div class="s6-stat-label">Tiết kiệm<br>thời gian</div>
+              <div class="s6-stat-right">
+                <div class="s6-stat-label">Tiết kiệm<br>thời gian</div>
+                <!-- Hourglass progress bar -->
+                <div class="s6-bar-wrap">
+                  <div class="s6-bar" id="s6-b2a" style="height:36px;background:rgba(26,255,178,0.3);"></div>
+                  <div class="s6-bar" id="s6-b2b" style="height:36px;background:rgba(26,255,178,0.3);"></div>
+                  <div class="s6-bar" id="s6-b2c" style="height:36px;"></div>
+                  <div class="s6-bar" id="s6-b2d" style="height:36px;"></div>
+                  <div class="s6-bar" id="s6-b2e" style="height:36px;"></div>
+                </div>
+              </div>
             </div>
+
             <div id="s6-stat3" class="s6-stat">
               <div class="s6-stat-num">24/7</div>
-              <div class="s6-stat-label">Hoạt động<br>không nghỉ</div>
+              <div class="s6-stat-right">
+                <div class="s6-stat-label">Hoạt động<br>không nghỉ</div>
+                <!-- Circular activity indicator via SVG -->
+                <svg id="s6-cycle-icon" viewBox="0 0 80 40" xmlns="http://www.w3.org/2000/svg" style="width:80px;height:40px;overflow:visible;">
+                  <circle cx="20" cy="20" r="14" fill="none" stroke="rgba(26,255,178,0.35)" stroke-width="2.5"/>
+                  <circle cx="20" cy="20" r="14" fill="none" stroke="rgba(26,255,178,0.85)" stroke-width="2.5"
+                          stroke-dasharray="88" stroke-dashoffset="22" id="s6-cycle-arc"/>
+                  <!-- Arrow tip on arc -->
+                  <polyline points="29,8 34,6 32,12" fill="none" stroke="rgba(26,255,178,0.85)" stroke-width="2" stroke-linejoin="round"/>
+                  <text x="52" y="25" text-anchor="middle" font-family="IBM Plex Mono,monospace"
+                        font-size="14" font-weight="700" fill="rgba(26,255,178,0.7)">∞</text>
+                </svg>
+              </div>
             </div>
+
           </div>
           <div class="s6-source-label">HERMES AGENT · CASE STUDIES 2024</div>
         </div>
       </div>
 
-      <!-- ═══════════════════════════════
-           SCENE 7: CTA (34–38s) — FINAL
-      ═══════════════════════════════ -->
+      <!-- ═══ SCENE 7: CTA (34–38s) — FINAL ═══ -->
       <div id="scene7" class="scene">
         <div class="s7-glow" data-layout-ignore></div>
+
+        <!-- Phone mockup SVG — right side decoration -->
+        <svg id="s7-phone" viewBox="0 0 320 640" xmlns="http://www.w3.org/2000/svg" data-layout-ignore>
+          <!-- Phone body -->
+          <rect x="10" y="10" width="300" height="620" rx="40" ry="40"
+                fill="rgba(13,27,42,0.6)" stroke="rgba(0,255,229,0.4)" stroke-width="3"/>
+          <!-- Screen area -->
+          <rect x="22" y="55" width="276" height="530" rx="8" ry="8"
+                fill="rgba(5,10,20,0.8)" stroke="rgba(0,255,229,0.15)" stroke-width="1"/>
+          <!-- Notch -->
+          <rect x="110" y="14" width="100" height="28" rx="14" ry="14"
+                fill="rgba(5,10,20,0.9)" stroke="rgba(0,255,229,0.2)" stroke-width="1.5"/>
+          <!-- Camera dot in notch -->
+          <circle cx="175" cy="28" r="5" fill="rgba(0,255,229,0.3)"/>
+          <!-- Screen content: mini UI mockup -->
+          <!-- Header bar -->
+          <rect x="32" y="70" width="256" height="44" rx="6"
+                fill="rgba(0,255,229,0.08)" stroke="rgba(0,255,229,0.2)" stroke-width="1"/>
+          <text x="160" y="97" text-anchor="middle" font-family="IBM Plex Mono,monospace"
+                font-size="14" font-weight="700" fill="rgba(0,255,229,0.8)">HERMES AGENT</text>
+          <!-- Status indicator -->
+          <circle cx="270" cy="92" r="6" fill="rgba(26,255,178,0.8)"/>
+          <!-- Chat bubbles (simulating AI conversation) -->
+          <!-- AI response bubble -->
+          <rect x="32" y="130" width="190" height="50" rx="10"
+                fill="rgba(0,255,229,0.12)" stroke="rgba(0,255,229,0.25)" stroke-width="1"/>
+          <text x="50" y="151" font-family="Nunito,sans-serif" font-size="11" fill="rgba(0,255,229,0.7)">Xin chào! Tôi có thể</text>
+          <text x="50" y="168" font-family="Nunito,sans-serif" font-size="11" fill="rgba(0,255,229,0.7)">giúp gì cho bạn?</text>
+          <!-- User bubble -->
+          <rect x="100" y="198" width="188" height="40" rx="10"
+                fill="rgba(124,58,237,0.2)" stroke="rgba(167,139,250,0.3)" stroke-width="1"/>
+          <text x="195" y="224" text-anchor="middle" font-family="Nunito,sans-serif" font-size="11" fill="rgba(167,139,250,0.8)">Cho tôi xem giá nhé</text>
+          <!-- AI response 2 -->
+          <rect x="32" y="256" width="210" height="50" rx="10"
+                fill="rgba(0,255,229,0.12)" stroke="rgba(0,255,229,0.25)" stroke-width="1"/>
+          <text x="50" y="277" font-family="Nunito,sans-serif" font-size="11" fill="rgba(0,255,229,0.7)">Gói Pro: 299k/tháng.</text>
+          <text x="50" y="294" font-family="Nunito,sans-serif" font-size="11" fill="rgba(0,255,229,0.7)">Dùng thử 14 ngày free!</text>
+          <!-- Lead status card -->
+          <rect x="32" y="326" width="256" height="80" rx="8"
+                fill="rgba(26,255,178,0.07)" stroke="rgba(26,255,178,0.25)" stroke-width="1"/>
+          <text x="50" y="350" font-family="IBM Plex Mono,monospace" font-size="10" fill="rgba(26,255,178,0.6)">LEAD CAPTURED</text>
+          <text x="50" y="370" font-family="Nunito,sans-serif" font-size="13" font-weight="600" fill="rgba(240,240,255,0.8)">Nguyễn Văn A</text>
+          <text x="50" y="388" font-family="Nunito,sans-serif" font-size="11" fill="rgba(136,153,187,0.8)">0912 345 678 · Quan tâm Pro</text>
+          <!-- Stats row -->
+          <rect x="32" y="424" width="120" height="60" rx="8"
+                fill="rgba(255,45,122,0.08)" stroke="rgba(255,45,122,0.2)" stroke-width="1"/>
+          <text x="92" y="450" text-anchor="middle" font-family="Outfit,sans-serif" font-size="22" font-weight="800" fill="rgba(255,45,122,0.9)">47</text>
+          <text x="92" y="468" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9" fill="rgba(255,45,122,0.5)">LEADS HÔM NAY</text>
+          <rect x="164" y="424" width="124" height="60" rx="8"
+                fill="rgba(0,255,229,0.08)" stroke="rgba(0,255,229,0.2)" stroke-width="1"/>
+          <text x="226" y="450" text-anchor="middle" font-family="Outfit,sans-serif" font-size="22" font-weight="800" fill="rgba(0,255,229,0.9)">98%</text>
+          <text x="226" y="468" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9" fill="rgba(0,255,229,0.5)">PHẢN HỒI</text>
+          <!-- Typing indicator -->
+          <rect x="32" y="502" width="100" height="36" rx="10"
+                fill="rgba(0,255,229,0.08)" stroke="rgba(0,255,229,0.2)" stroke-width="1"/>
+          <circle cx="57" cy="520" r="5" fill="rgba(0,255,229,0.5)" id="s7-dot1"/>
+          <circle cx="75" cy="520" r="5" fill="rgba(0,255,229,0.5)" id="s7-dot2"/>
+          <circle cx="93" cy="520" r="5" fill="rgba(0,255,229,0.5)" id="s7-dot3"/>
+          <!-- Home bar -->
+          <rect x="110" y="598" width="100" height="6" rx="3" fill="rgba(0,255,229,0.25)"/>
+        </svg>
+
         <div class="safe s7-content">
           <div class="s7-eyebrow">MIỄN PHÍ 14 NGÀY</div>
           <h2 class="s7-headline">Trải nghiệm<br>Hermes Agent<br>ngay hôm nay</h2>
@@ -424,13 +694,13 @@
         ></div>
       </div>
 
-      <!-- Dummy terminal scene — prevents last-scene black artifact -->
+      <!-- Dummy terminal scene -->
       <div id="s-end" class="scene" style="background:#050A14;"></div>
 
       <script>
         window.__timelines = window.__timelines || {};
 
-        /* ─── Mulberry32 PRNG (deterministic, no Math.random) ─── */
+        /* ─── Mulberry32 PRNG ─── */
         function mulberry32(seed) {
           return function () {
             seed |= 0;
@@ -441,20 +711,16 @@
           };
         }
 
-        /* ─── Scene 1 particle data ─── */
+        /* ─── Scene 1 particles ─── */
         var rng1 = mulberry32(0xCAFEBEEF);
         var S1P = [];
         for (var _i = 0; _i < 60; _i++) {
           S1P.push({
-            x: rng1() * 1080,
-            y: rng1() * 1920,
-            vy: 0.8 + rng1() * 2.4,
-            r: 1 + rng1() * 2,
-            alpha: 0.2 + rng1() * 0.5,
-            cyan: rng1() > 0.7
+            x: rng1() * 1080, y: rng1() * 1920,
+            vy: 0.8 + rng1() * 2.4, r: 1 + rng1() * 2,
+            alpha: 0.2 + rng1() * 0.5, cyan: rng1() > 0.7
           });
         }
-
         function drawS1(t) {
           var cv = document.getElementById("s1-canvas");
           var cx = cv.getContext("2d");
@@ -463,34 +729,25 @@
             var p = S1P[i];
             var y = (p.y + p.vy * t * 60) % 1920;
             var col = p.cyan ? "rgba(0,255,229," : "rgba(255,45,122,";
-            cx.beginPath();
-            cx.arc(p.x, y, p.r, 0, 6.2832);
-            cx.fillStyle = col + p.alpha + ")";
-            cx.fill();
-            cx.beginPath();
-            cx.moveTo(p.x, y);
-            cx.lineTo(p.x, y + 12 + p.r * 4);
+            cx.beginPath(); cx.arc(p.x, y, p.r, 0, 6.2832);
+            cx.fillStyle = col + p.alpha + ")"; cx.fill();
+            cx.beginPath(); cx.moveTo(p.x, y); cx.lineTo(p.x, y + 12 + p.r * 4);
             cx.strokeStyle = col + (p.alpha * 0.6) + ")";
-            cx.lineWidth = p.r * 0.6;
-            cx.stroke();
+            cx.lineWidth = p.r * 0.6; cx.stroke();
           }
         }
 
-        /* ─── Scene 4 particle data ─── */
+        /* ─── Scene 4 particles ─── */
         var rng4 = mulberry32(0xDEADF00D);
         var S4P = [];
         for (var _j = 0; _j < 80; _j++) {
           S4P.push({
-            x: rng4() * 1080,
-            y: rng4() * 1920,
-            vy: -(0.5 + rng4() * 1.5),
-            vx: (rng4() - 0.5) * 0.8,
-            r: 1.5 + rng4() * 3,
-            alpha: 0.15 + rng4() * 0.4,
+            x: rng4() * 1080, y: rng4() * 1920,
+            vy: -(0.5 + rng4() * 1.5), vx: (rng4() - 0.5) * 0.8,
+            r: 1.5 + rng4() * 3, alpha: 0.15 + rng4() * 0.4,
             purple: rng4() > 0.5
           });
         }
-
         function drawS4(t) {
           var cv = document.getElementById("s4-canvas");
           var cx = cv.getContext("2d");
@@ -499,8 +756,7 @@
             var p = S4P[i];
             var y = ((p.y + p.vy * t * 60) % 1920 + 1920) % 1920;
             var x = ((p.x + p.vx * t * 60) % 1080 + 1080) % 1080;
-            cx.beginPath();
-            cx.arc(x, y, p.r, 0, 6.2832);
+            cx.beginPath(); cx.arc(x, y, p.r, 0, 6.2832);
             cx.fillStyle = p.purple
               ? "rgba(124,58,237," + p.alpha + ")"
               : "rgba(0,255,229," + p.alpha + ")";
@@ -508,15 +764,14 @@
           }
         }
 
-        /* Draw initial frames so canvases are not blank on first seek */
         drawS1(0);
         drawS4(0);
 
-        /* ─── HyperShader init — creates the master GSAP timeline ─── */
+        /* ─── HyperShader init ─── */
         var tl = HyperShader.init({
           bgColor: "#050A14",
           accentColor: "#00FFE5",
-          scenes: ["scene1", "scene2", "scene3", "scene4", "scene5", "scene6", "scene7", "s-end"],
+          scenes: ["scene1","scene2","scene3","scene4","scene5","scene6","scene7","s-end"],
           transitions: [
             { time: 5.0,   shader: "chromatic-split",    duration: 0.5  },
             { time: 11.65, shader: "glitch",              duration: 0.35 },
@@ -527,21 +782,19 @@
             { time: 37.9,                                 duration: 0.1  },
           ],
         });
-
         window.__timelines["hermes-agent-tiktok"] = tl;
 
-        /* ─── Canvas proxy tweens (must be on tl, not bare gsap.to) ─── */
+        /* ─── Canvas proxy tweens ─── */
         var s1prx = { t: 0 };
         tl.to(s1prx, { t: 5.5, duration: 5.5, ease: "none",
           onUpdate: function () { drawS1(s1prx.t); }
         }, 0);
-
         var s4prx = { t: 0 };
         tl.to(s4prx, { t: 8, duration: 8, ease: "none",
           onUpdate: function () { drawS4(s4prx.t); }
         }, 15);
 
-        /* ─── Ambient background animations (finite repeats only) ─── */
+        /* ─── Ambient background (finite repeats) ─── */
         tl.to(".s1-glow-outer", {
           scale: 1.12, opacity: 0.6, duration: 1.5, ease: "sine.inOut", yoyo: true, repeat: 2
         }, 0);
@@ -549,20 +802,57 @@
           scale: 1.08, duration: 2.0, ease: "sine.inOut", yoyo: true, repeat: 1
         }, 0.5);
         tl.fromTo(".s1-scanline", { top: "10%" }, { top: "90%", duration: 4.5, ease: "none" }, 0.5);
+
+        /* Clock hands — continuous rotation showing wasted time */
+        tl.to("#s1-hour-g", {
+          rotation: 180, transformOrigin: "150px 150px", duration: 5.5, ease: "none"
+        }, 0);
+        tl.to("#s1-min-g", {
+          rotation: 1080, transformOrigin: "150px 150px", duration: 5.5, ease: "none"
+        }, 0);
+        /* Sweep arc fills as time passes */
+        tl.fromTo("#s1-sweep-arc",
+          { strokeDashoffset: 659 },
+          { strokeDashoffset: 0, duration: 5.0, ease: "none" },
+          0);
+
         tl.to(".s4-purple-glow", {
           scale: 1.15, opacity: 0.7, duration: 2.0, ease: "sine.inOut", yoyo: true, repeat: 3
         }, 15);
         tl.to(".s4-cyan-glow", {
           scale: 1.1, duration: 2.5, ease: "sine.inOut", yoyo: true, repeat: 2
         }, 15.5);
+
+        /* Neural network pulse rings */
+        tl.to("#s4-pulse1", {
+          scale: 2.2, opacity: 0, transformOrigin: "440px 200px",
+          duration: 1.2, ease: "power2.out", repeat: 5, yoyo: false
+        }, 15.8);
+        tl.to("#s4-pulse2", {
+          scale: 2.2, opacity: 0, transformOrigin: "440px 600px",
+          duration: 1.2, ease: "power2.out", repeat: 5, yoyo: false
+        }, 16.4);
+
         tl.to(".s5-feature-card", {
           borderColor: "rgba(0,255,229,0.35)",
           duration: 1.5, ease: "sine.inOut", yoyo: true, repeat: 3, stagger: 0.5
         }, 24);
 
-        /* ════════════════════════════════════════
-           SCENE 1 ENTRANCES — HOOK
-        ════════════════════════════════════════ */
+        /* S6 cycle arc spin */
+        tl.to("#s6-cycle-arc", {
+          strokeDashoffset: -88, duration: 1.5, ease: "none", repeat: 2, yoyo: false
+        }, 30.5);
+
+        /* S7 typing dots bounce */
+        tl.to("#s7-dot1", { y: -6, duration: 0.35, ease: "sine.inOut", yoyo: true, repeat: 5 }, 34.3);
+        tl.to("#s7-dot2", { y: -6, duration: 0.35, ease: "sine.inOut", yoyo: true, repeat: 5 }, 34.5);
+        tl.to("#s7-dot3", { y: -6, duration: 0.35, ease: "sine.inOut", yoyo: true, repeat: 5 }, 34.7);
+
+        /* ════ SCENE 1 ENTRANCES ════ */
+        tl.fromTo("#s1-clock",
+          { opacity: 0, scale: 0.75 },
+          { opacity: 0.28, scale: 1, duration: 1.0, ease: "power2.out", transformOrigin: "center" },
+          0.1);
         tl.fromTo(".s1-eyebrow",
           { y: -50, opacity: 0, letterSpacing: "0.4em" },
           { y: 0, opacity: 1, letterSpacing: "0.12em", duration: 0.5, ease: "expo.out" },
@@ -576,59 +866,61 @@
           { y: 0, opacity: 1, duration: 0.8, ease: "sine.inOut" },
           0.9);
 
-        /* ════════════════════════════════════════
-           SCENE 2 ENTRANCES — PROBLEMS
-        ════════════════════════════════════════ */
+        /* ════ SCENE 2 ENTRANCES ════ */
         tl.fromTo("#scene2 .s2-header",
           { x: -80, opacity: 0 },
           { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" },
           5.7);
         tl.fromTo("#scene2 .s2-rule",
-          { width: 0 },
-          { width: 280, duration: 0.6, ease: "expo.out" },
+          { width: 0 }, { width: 280, duration: 0.6, ease: "expo.out" },
           5.95);
         tl.fromTo("#s2-p1",
-          { x: -60, opacity: 0 },
-          { x: 0, opacity: 1, duration: 0.55, ease: "power2.out" },
+          { x: -60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.55, ease: "power2.out" },
           6.5);
         tl.fromTo("#s2-p2",
-          { x: -60, opacity: 0 },
-          { x: 0, opacity: 1, duration: 0.55, ease: "power3.out" },
+          { x: -60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.55, ease: "power3.out" },
           8.0);
         tl.fromTo("#s2-p3",
-          { x: -60, opacity: 0 },
-          { x: 0, opacity: 1, duration: 0.55, ease: "expo.out" },
+          { x: -60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.55, ease: "expo.out" },
           9.5);
         tl.fromTo("#scene2 .s2-mono-label",
-          { opacity: 0 },
-          { opacity: 1, duration: 0.4, ease: "sine.inOut" },
+          { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "sine.inOut" },
           11.0);
 
-        /* ════════════════════════════════════════
-           SCENE 3 ENTRANCES — PIVOT
-        ════════════════════════════════════════ */
+        /* ════ SCENE 3 ENTRANCES ════ */
         tl.fromTo("#scene3 .s3-pre",
-          { opacity: 0, y: 20 },
-          { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" },
+          { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" },
           12.0);
         tl.fromTo("#scene3 .s3-statement",
-          { scale: 1.3, opacity: 0 },
-          { scale: 1.0, opacity: 1, duration: 0.6, ease: "power4.out" },
+          { scale: 1.3, opacity: 0 }, { scale: 1.0, opacity: 1, duration: 0.6, ease: "power4.out" },
           12.2);
         tl.fromTo("#scene3 .s3-line",
-          { width: 0 },
-          { width: 320, duration: 0.5, ease: "expo.out" },
+          { width: 0 }, { width: 320, duration: 0.5, ease: "expo.out" },
           12.7);
+        /* Arrow SVG entrance + draw */
+        tl.fromTo("#s3-arrow-svg",
+          { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "none" },
+          12.3);
+        tl.fromTo("#s3-shaft",
+          { strokeDashoffset: 860 }, { strokeDashoffset: 0, duration: 0.7, ease: "power3.out" },
+          12.35);
+        tl.fromTo("#s3-arrow-head",
+          { strokeDashoffset: 170 }, { strokeDashoffset: 0, duration: 0.4, ease: "expo.out" },
+          12.95);
+        tl.fromTo([".s3-dot1", ".s3-dot2", ".s3-dot3", ".s3-dot4"],
+          { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(3)", stagger: 0.1, transformOrigin: "center" },
+          12.5);
 
-        /* ════════════════════════════════════════
-           SCENE 4 ENTRANCES — HERMES REVEAL
-        ════════════════════════════════════════ */
+        /* ════ SCENE 4 ENTRANCES ════ */
+        /* Neural network fades in first */
+        tl.fromTo("#s4-neural",
+          { opacity: 0, x: 60 }, { opacity: 0.85, x: 0, duration: 1.0, ease: "power2.out" },
+          15.0);
         tl.fromTo(".s4-ai-badge",
-          { scale: 0, opacity: 0 },
-          { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2.5)" },
+          { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2.5)" },
           15.1);
         var LETTERS = ["#s4-h","#s4-e","#s4-r","#s4-m","#s4-e2","#s4-s"];
-        var LDELAYS  = [0, 0.07, 0.13, 0.18, 0.23, 0.27];
+        var LDELAYS = [0, 0.07, 0.13, 0.18, 0.23, 0.27];
         for (var li = 0; li < LETTERS.length; li++) {
           tl.fromTo(LETTERS[li],
             { y: 120, scale: 0.6, opacity: 0 },
@@ -636,84 +928,84 @@
             15.5 + LDELAYS[li]);
         }
         tl.fromTo(".s4-tagline",
-          { y: 50, opacity: 0 },
-          { y: 0, opacity: 1, duration: 1.0, ease: "sine.inOut" },
+          { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 1.0, ease: "sine.inOut" },
           16.5);
         tl.fromTo(".s4-data-line",
           { opacity: 0, letterSpacing: "0.4em" },
           { opacity: 1, letterSpacing: "0.12em", duration: 0.8, ease: "power2.out" },
           17.2);
 
-        /* ════════════════════════════════════════
-           SCENE 5 ENTRANCES — FEATURES
-        ════════════════════════════════════════ */
+        /* ════ SCENE 5 ENTRANCES ════ */
         tl.fromTo("#scene5 .s5-header",
-          { x: -60, opacity: 0 },
-          { x: 0, opacity: 1, duration: 0.45, ease: "power3.out" },
+          { x: -60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: "power3.out" },
           23.1);
         tl.fromTo("#scene5 .s5-rule",
-          { width: 0 },
-          { width: 240, duration: 0.5, ease: "expo.out" },
+          { width: 0 }, { width: 240, duration: 0.5, ease: "expo.out" },
           23.4);
         tl.fromTo("#s5-f1",
-          { x: 100, scale: 0.92, opacity: 0 },
-          { x: 0, scale: 1.0, opacity: 1, duration: 0.6, ease: "power3.out" },
+          { x: 100, scale: 0.92, opacity: 0 }, { x: 0, scale: 1.0, opacity: 1, duration: 0.6, ease: "power3.out" },
           23.8);
         tl.fromTo("#s5-f2",
-          { x: 100, scale: 0.92, opacity: 0 },
-          { x: 0, scale: 1.0, opacity: 1, duration: 0.6, ease: "expo.out" },
+          { x: 100, scale: 0.92, opacity: 0 }, { x: 0, scale: 1.0, opacity: 1, duration: 0.6, ease: "expo.out" },
           25.0);
         tl.fromTo("#s5-f3",
-          { x: 100, scale: 0.92, opacity: 0 },
-          { x: 0, scale: 1.0, opacity: 1, duration: 0.6, ease: "power2.out" },
+          { x: 100, scale: 0.92, opacity: 0 }, { x: 0, scale: 1.0, opacity: 1, duration: 0.6, ease: "power2.out" },
           26.2);
 
-        /* ════════════════════════════════════════
-           SCENE 6 ENTRANCES — RESULTS
-        ════════════════════════════════════════ */
+        /* ════ SCENE 6 ENTRANCES ════ */
         tl.fromTo("#scene6 .s6-header",
-          { y: -40, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.4, ease: "power2.out" },
+          { y: -40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power2.out" },
           30.1);
         tl.fromTo("#s6-stat1",
-          { scale: 2, opacity: 0 },
-          { scale: 1, opacity: 1, duration: 0.5, ease: "power4.out" },
+          { scale: 2, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "power4.out" },
           30.4);
+        /* Bar chart for stat1 grows from bottom */
+        tl.fromTo(["#s6-b1a","#s6-b1b","#s6-b1c","#s6-b1d"],
+          { scaleY: 0, transformOrigin: "bottom" },
+          { scaleY: 1, duration: 0.5, ease: "power3.out", stagger: 0.08 },
+          30.6);
         tl.fromTo("#s6-stat2",
-          { scale: 2, opacity: 0 },
-          { scale: 1, opacity: 1, duration: 0.5, ease: "expo.out" },
+          { scale: 2, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "expo.out" },
           31.0);
+        tl.fromTo(["#s6-b2a","#s6-b2b","#s6-b2c","#s6-b2d","#s6-b2e"],
+          { scaleY: 0, transformOrigin: "bottom" },
+          { scaleY: 1, duration: 0.5, ease: "power3.out", stagger: 0.06 },
+          31.2);
         tl.fromTo("#s6-stat3",
-          { scale: 2, opacity: 0 },
-          { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(1.5)" },
+          { scale: 2, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(1.5)" },
           31.6);
+        tl.fromTo("#s6-cycle-icon",
+          { opacity: 0, rotation: -90 },
+          { opacity: 1, rotation: 0, duration: 0.5, ease: "power2.out" },
+          31.8);
         tl.fromTo("#scene6 .s6-source-label",
-          { opacity: 0 },
-          { opacity: 1, duration: 0.4, ease: "sine.inOut" },
+          { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "sine.inOut" },
           32.4);
 
-        /* ════════════════════════════════════════
-           SCENE 7 ENTRANCES — CTA (final scene)
-        ════════════════════════════════════════ */
+        /* ════ SCENE 7 ENTRANCES ════ */
+        tl.fromTo("#s7-phone",
+          { opacity: 0, x: 60, scale: 0.9 },
+          { opacity: 1, x: 0, scale: 1, duration: 0.8, ease: "power3.out" },
+          34.0);
         tl.fromTo("#scene7 .s7-eyebrow",
           { y: -30, opacity: 0, letterSpacing: "0.5em" },
           { y: 0, opacity: 1, letterSpacing: "0.15em", duration: 0.5, ease: "power3.out" },
           34.1);
         tl.fromTo("#scene7 .s7-headline",
-          { y: 60, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.8, ease: "sine.inOut" },
+          { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "sine.inOut" },
           34.4);
         tl.fromTo("#scene7 .s7-cta-box",
-          { scale: 0.85, opacity: 0 },
-          { scale: 1.0, opacity: 1, duration: 0.55, ease: "back.out(1.8)" },
+          { scale: 0.85, opacity: 0 }, { scale: 1.0, opacity: 1, duration: 0.55, ease: "back.out(1.8)" },
           35.2);
         tl.fromTo("#scene7 .s7-sub",
-          { opacity: 0, y: 20 },
-          { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" },
+          { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" },
           35.8);
 
-        /* Fade to black — only permitted on the final scene */
+        /* Fade to black — final scene only */
         tl.to("#s7-blackout", { opacity: 1, duration: 0.8, ease: "power2.in" }, 37.2);
+
+        /* Extend to full duration */
+        tl.to({}, { duration: 0 }, 38);
       </script>
     </div>
   </body>
