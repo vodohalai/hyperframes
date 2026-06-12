@@ -1,0 +1,720 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Hermes Agent — Tự động hoá bán hàng &amp; chăm sóc khách hàng</title>
+    <!-- Fonts: IBM Plex Mono is auto-resolved by the compiler.
+         Outfit and Nunito are bundled canonical fonts — no Google Fonts needed. -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@hyperframes/shader-transitions@0.6.91/dist/index.global.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1080px; height: 1920px;
+        overflow: hidden;
+        background: #050A14;
+      }
+
+      /* ── Scene containers ── */
+      .scene {
+        position: absolute; top: 0; left: 0;
+        width: 1080px; height: 1920px;
+        overflow: hidden;
+        background-color: #050A14;
+      }
+      #scene1 { z-index: 1; }
+      #scene2, #scene3, #scene4, #scene5, #scene6, #scene7, #s-end {
+        opacity: 0; z-index: 2;
+      }
+
+      /* ── TikTok safe zone wrapper ── */
+      .safe {
+        width: 100%; height: 100%;
+        padding: 160px 120px 320px;
+        display: flex; flex-direction: column;
+        box-sizing: border-box;
+      }
+
+      /* ═══════════════════════════════
+         SCENE 1 — HOOK
+      ═══════════════════════════════ */
+      .s1-content { justify-content: center; gap: 32px; position: relative; z-index: 2; }
+      .s1-eyebrow {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 28px; font-weight: 700;
+        color: #FF2D7A; letter-spacing: 0.12em; text-transform: uppercase;
+      }
+      .s1-headline {
+        font-family: "Outfit", sans-serif;
+        font-size: 96px; font-weight: 800; line-height: 1.05;
+        letter-spacing: -0.04em; color: #F0F0FF;
+      }
+      .s1-sub {
+        font-family: "Nunito", sans-serif;
+        font-size: 36px; font-weight: 400;
+        color: #8899BB; line-height: 1.4;
+      }
+      #s1-canvas { position: absolute; inset: 0; z-index: 0; }
+      .s1-glow-outer {
+        position: absolute; top: 30%; left: 50%;
+        width: 800px; height: 800px;
+        transform: translate(-50%, -50%);
+        background: radial-gradient(circle, rgba(0,255,229,0.08) 0%, rgba(0,255,229,0) 70%);
+        border-radius: 50%; z-index: 1;
+      }
+      .s1-glow-inner {
+        position: absolute; top: 55%; left: 50%;
+        width: 400px; height: 400px;
+        transform: translate(-50%, -50%);
+        background: radial-gradient(circle, rgba(124,58,237,0.12) 0%, rgba(124,58,237,0) 70%);
+        border-radius: 50%; z-index: 1;
+      }
+      .s1-scanline {
+        position: absolute; left: 0; right: 0;
+        height: 2px; background: rgba(0,255,229,0.15);
+        z-index: 1; top: 10%;
+      }
+
+      /* ═══════════════════════════════
+         SCENE 2 — PROBLEMS
+      ═══════════════════════════════ */
+      .s2-content { justify-content: center; gap: 40px; position: relative; z-index: 2; }
+      .s2-header {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 22px; font-weight: 700; color: #FF2D7A;
+        letter-spacing: 0.15em; text-transform: uppercase;
+      }
+      .s2-rule { width: 0; height: 3px; background: #FF2D7A; }
+      .s2-list { list-style: none; display: flex; flex-direction: column; gap: 36px; }
+      .s2-item { display: flex; align-items: flex-start; gap: 28px; }
+      .s2-bullet {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 28px; font-weight: 700; color: #00FFE5;
+        flex-shrink: 0; margin-top: 4px;
+      }
+      .s2-text {
+        font-family: "Nunito", sans-serif;
+        font-size: 42px; font-weight: 500; line-height: 1.3; color: #F0F0FF;
+      }
+      .s2-mono-label {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 18px; font-weight: 600; color: #8899BB;
+        letter-spacing: 0.1em; text-transform: uppercase;
+      }
+      .s2-grid-bg {
+        position: absolute; inset: 0; z-index: 0;
+        background-image:
+          linear-gradient(rgba(0,255,229,0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(0,255,229,0.04) 1px, transparent 1px);
+        background-size: 60px 60px;
+      }
+
+      /* ═══════════════════════════════
+         SCENE 3 — PIVOT
+      ═══════════════════════════════ */
+      .s3-content { justify-content: center; gap: 28px; position: relative; z-index: 2; }
+      .s3-pre {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 24px; font-weight: 700; color: #8899BB;
+        letter-spacing: 0.2em; text-transform: uppercase;
+      }
+      .s3-statement {
+        font-family: "Outfit", sans-serif;
+        font-size: 110px; font-weight: 800; line-height: 1.0;
+        letter-spacing: -0.04em; color: #F0F0FF;
+      }
+      .s3-line { width: 0; height: 4px; background: #1AFFB2; }
+
+      /* ═══════════════════════════════
+         SCENE 4 — HERMES REVEAL
+      ═══════════════════════════════ */
+      .s4-content { justify-content: center; gap: 24px; position: relative; z-index: 2; }
+      .s4-ai-badge {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 24px; font-weight: 700;
+        color: #050A14; background: #00FFE5;
+        padding: 8px 24px; border-radius: 4px;
+        letter-spacing: 0.2em; text-transform: uppercase;
+        align-self: flex-start;
+      }
+      .s4-hermes-wrap {
+        display: flex; gap: 0; align-items: baseline;
+        overflow: visible;
+      }
+      .s4-letter {
+        font-family: "Outfit", sans-serif;
+        font-size: 148px; font-weight: 800;
+        letter-spacing: -0.06em; color: #F0F0FF;
+        line-height: 0.9;
+        display: inline-block;
+      }
+      .s4-tagline {
+        font-family: "Nunito", sans-serif;
+        font-size: 38px; font-weight: 400;
+        color: #8899BB; line-height: 1.45;
+      }
+      .s4-data-line {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 18px; font-weight: 600;
+        color: #A78BFA; letter-spacing: 0.12em; text-transform: uppercase;
+      }
+      #s4-canvas { position: absolute; inset: 0; z-index: 0; }
+      .s4-purple-glow {
+        position: absolute; top: 20%; left: 50%;
+        width: 1000px; height: 1000px;
+        transform: translate(-50%, -50%);
+        background: radial-gradient(circle, rgba(124,58,237,0.18) 0%, rgba(124,58,237,0) 65%);
+        border-radius: 50%; z-index: 1;
+      }
+      .s4-cyan-glow {
+        position: absolute; top: 60%; left: 50%;
+        width: 700px; height: 700px;
+        transform: translate(-50%, -50%);
+        background: radial-gradient(circle, rgba(0,255,229,0.10) 0%, rgba(0,255,229,0) 65%);
+        border-radius: 50%; z-index: 1;
+      }
+
+      /* ═══════════════════════════════
+         SCENE 5 — FEATURES
+      ═══════════════════════════════ */
+      .s5-content { justify-content: center; gap: 32px; position: relative; z-index: 2; }
+      .s5-header {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 22px; font-weight: 700; color: #00FFE5;
+        letter-spacing: 0.15em; text-transform: uppercase;
+      }
+      .s5-rule { width: 0; height: 3px; background: #00FFE5; }
+      .s5-feature-card {
+        display: flex; align-items: flex-start; gap: 24px;
+        padding: 28px 32px;
+        background: rgba(13,27,42,0.8);
+        border: 2px solid rgba(0,255,229,0.15);
+        border-radius: 12px;
+      }
+      .s5-card-num {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 48px; font-weight: 700; color: #7C3AED;
+        line-height: 1; flex-shrink: 0; width: 72px;
+      }
+      .s5-card-text {
+        font-family: "Nunito", sans-serif;
+        font-size: 38px; font-weight: 500; color: #F0F0FF; line-height: 1.3;
+      }
+      .s5-data-lines {
+        position: absolute; inset: 0; z-index: 0;
+        background-image: repeating-linear-gradient(
+          0deg, transparent, transparent 119px,
+          rgba(0,255,229,0.05) 119px, rgba(0,255,229,0.05) 120px
+        );
+      }
+
+      /* ═══════════════════════════════
+         SCENE 6 — RESULTS
+      ═══════════════════════════════ */
+      .s6-content { justify-content: center; gap: 40px; position: relative; z-index: 2; }
+      .s6-header {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 22px; font-weight: 700; color: #1AFFB2;
+        letter-spacing: 0.15em; text-transform: uppercase;
+      }
+      .s6-stats-grid { display: flex; flex-direction: column; gap: 48px; }
+      .s6-stat { display: flex; align-items: center; gap: 32px; }
+      .s6-stat-num {
+        font-family: "Outfit", sans-serif;
+        font-size: 120px; font-weight: 800;
+        letter-spacing: -0.04em; color: #1AFFB2;
+        font-variant-numeric: tabular-nums;
+        line-height: 1; min-width: 320px;
+      }
+      .s6-stat-label {
+        font-family: "Nunito", sans-serif;
+        font-size: 36px; font-weight: 500; color: #8899BB; line-height: 1.3;
+      }
+      .s6-source-label {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 18px; font-weight: 600; color: #8899BB;
+        letter-spacing: 0.1em; text-transform: uppercase;
+      }
+      .s6-radial-bg {
+        position: absolute; inset: 0; z-index: 0;
+        background: radial-gradient(ellipse 900px 1200px at 50% 60%,
+          rgba(26,255,178,0.06) 0%, rgba(26,255,178,0) 65%);
+      }
+
+      /* ═══════════════════════════════
+         SCENE 7 — CTA (final)
+      ═══════════════════════════════ */
+      .s7-content { justify-content: center; gap: 36px; position: relative; z-index: 2; }
+      .s7-eyebrow {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 24px; font-weight: 700; color: #FF2D7A;
+        letter-spacing: 0.15em; text-transform: uppercase;
+      }
+      .s7-headline {
+        font-family: "Outfit", sans-serif;
+        font-size: 96px; font-weight: 800; line-height: 1.05;
+        letter-spacing: -0.04em; color: #F0F0FF;
+      }
+      .s7-cta-box {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 52px; font-weight: 700;
+        color: #050A14; background: #00FFE5;
+        padding: 24px 48px; border-radius: 8px;
+        letter-spacing: 0.04em; align-self: flex-start;
+      }
+      .s7-sub {
+        font-family: "Nunito", sans-serif;
+        font-size: 30px; font-weight: 400; color: #8899BB; line-height: 1.4;
+      }
+      .s7-glow {
+        position: absolute; inset: 0; z-index: 0;
+        background: radial-gradient(ellipse 900px 1400px at 50% 50%,
+          rgba(0,255,229,0.08) 0%, rgba(0,255,229,0) 65%);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="hermes-agent-tiktok"
+      data-start="0"
+      data-duration="38"
+      data-width="1080"
+      data-height="1920"
+    >
+
+      <!-- ═══════════════════════════════
+           SCENE 1: HOOK (0–5.5s)
+           scene1 is VISIBLE by default — no opacity:0
+      ═══════════════════════════════ -->
+      <div id="scene1" class="scene">
+        <canvas id="s1-canvas" width="1080" height="1920" data-layout-ignore></canvas>
+        <div class="s1-glow-outer" data-layout-ignore></div>
+        <div class="s1-glow-inner" data-layout-ignore></div>
+        <div class="s1-scanline" data-layout-ignore></div>
+        <div class="safe s1-content">
+          <div class="s1-eyebrow">MỖI NGÀY</div>
+          <h1 class="s1-headline">Bạn đang lãng phí<br>bao nhiêu giờ?</h1>
+          <p class="s1-sub">…vào những công việc lặp đi lặp lại</p>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════
+           SCENE 2: PROBLEMS (5.5–12s)
+      ═══════════════════════════════ -->
+      <div id="scene2" class="scene">
+        <div class="s2-grid-bg" data-layout-ignore></div>
+        <div class="safe s2-content">
+          <div class="s2-header">3 VẤN ĐỀ LỚN</div>
+          <div class="s2-rule"></div>
+          <ul class="s2-list">
+            <li id="s2-p1" class="s2-item">
+              <span class="s2-bullet">●</span>
+              <span class="s2-text">Gọi điện &amp; theo dõi thủ công hàng trăm khách</span>
+            </li>
+            <li id="s2-p2" class="s2-item">
+              <span class="s2-bullet">●</span>
+              <span class="s2-text">Lead tiềm năng bị bỏ quên sau 24 giờ</span>
+            </li>
+            <li id="s2-p3" class="s2-item">
+              <span class="s2-bullet">●</span>
+              <span class="s2-text">Nhân sự quá tải — doanh thu bị bỏ lỡ</span>
+            </li>
+          </ul>
+          <div class="s2-mono-label">THỰC TRẠNG · 2024</div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════
+           SCENE 3: PIVOT (12–15s)
+      ═══════════════════════════════ -->
+      <div id="scene3" class="scene">
+        <div class="safe s3-content">
+          <div class="s3-pre">NHƯNG</div>
+          <h2 class="s3-statement">Đã có cách<br>làm khác.</h2>
+          <div class="s3-line"></div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════
+           SCENE 4: HERMES REVEAL (15–23s)
+      ═══════════════════════════════ -->
+      <div id="scene4" class="scene">
+        <canvas id="s4-canvas" width="1080" height="1920" data-layout-ignore></canvas>
+        <div class="s4-purple-glow" data-layout-ignore></div>
+        <div class="s4-cyan-glow" data-layout-ignore></div>
+        <div class="safe s4-content">
+          <div class="s4-ai-badge">AI AGENT</div>
+          <div class="s4-hermes-wrap">
+            <span id="s4-h" class="s4-letter">H</span>
+            <span id="s4-e" class="s4-letter">E</span>
+            <span id="s4-r" class="s4-letter">R</span>
+            <span id="s4-m" class="s4-letter">M</span>
+            <span id="s4-e2" class="s4-letter">E</span>
+            <span id="s4-s" class="s4-letter">S</span>
+          </div>
+          <p class="s4-tagline">Tự động hoá toàn bộ quy trình<br>bán hàng &amp; chăm sóc khách hàng</p>
+          <div class="s4-data-line">HERMES-AGENT · V2.0 · POWERED BY AI</div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════
+           SCENE 5: FEATURES (23–30s)
+      ═══════════════════════════════ -->
+      <div id="scene5" class="scene">
+        <div class="s5-data-lines" data-layout-ignore></div>
+        <div class="safe s5-content">
+          <div class="s5-header">TÍNH NĂNG</div>
+          <div class="s5-rule"></div>
+          <div id="s5-f1" class="s5-feature-card">
+            <div class="s5-card-num">01</div>
+            <div class="s5-card-text">Tiếp cận &amp; chăm sóc 24/7 — không cần nhân sự</div>
+          </div>
+          <div id="s5-f2" class="s5-feature-card">
+            <div class="s5-card-num">02</div>
+            <div class="s5-card-text">AI phân loại &amp; ưu tiên leads tự động</div>
+          </div>
+          <div id="s5-f3" class="s5-feature-card">
+            <div class="s5-card-num">03</div>
+            <div class="s5-card-text">Kết nối Zalo · Facebook · Email · CRM</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════
+           SCENE 6: RESULTS (30–34s)
+      ═══════════════════════════════ -->
+      <div id="scene6" class="scene">
+        <div class="s6-radial-bg" data-layout-ignore></div>
+        <div class="safe s6-content">
+          <div class="s6-header">KẾT QUẢ THỰC TẾ</div>
+          <div class="s6-stats-grid">
+            <div id="s6-stat1" class="s6-stat">
+              <div class="s6-stat-num">300%</div>
+              <div class="s6-stat-label">Tăng tỷ lệ<br>chuyển đổi</div>
+            </div>
+            <div id="s6-stat2" class="s6-stat">
+              <div class="s6-stat-num">80%</div>
+              <div class="s6-stat-label">Tiết kiệm<br>thời gian</div>
+            </div>
+            <div id="s6-stat3" class="s6-stat">
+              <div class="s6-stat-num">24/7</div>
+              <div class="s6-stat-label">Hoạt động<br>không nghỉ</div>
+            </div>
+          </div>
+          <div class="s6-source-label">HERMES AGENT · CASE STUDIES 2024</div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════
+           SCENE 7: CTA (34–38s) — FINAL
+      ═══════════════════════════════ -->
+      <div id="scene7" class="scene">
+        <div class="s7-glow" data-layout-ignore></div>
+        <div class="safe s7-content">
+          <div class="s7-eyebrow">MIỄN PHÍ 14 NGÀY</div>
+          <h2 class="s7-headline">Trải nghiệm<br>Hermes Agent<br>ngay hôm nay</h2>
+          <div class="s7-cta-box">hermes-agent.vn</div>
+          <p class="s7-sub">Không cần thẻ tín dụng · Cài đặt trong 5 phút</p>
+        </div>
+        <div
+          id="s7-blackout"
+          style="position:absolute;inset:0;background:#050A14;opacity:0;pointer-events:none;z-index:99;"
+        ></div>
+      </div>
+
+      <!-- Dummy terminal scene — prevents last-scene black artifact -->
+      <div id="s-end" class="scene" style="background:#050A14;"></div>
+
+      <script>
+        window.__timelines = window.__timelines || {};
+
+        /* ─── Mulberry32 PRNG (deterministic, no Math.random) ─── */
+        function mulberry32(seed) {
+          return function () {
+            seed |= 0;
+            seed = (seed + 0x6D2B79F5) | 0;
+            var t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+            t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+            return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+          };
+        }
+
+        /* ─── Scene 1 particle data ─── */
+        var rng1 = mulberry32(0xCAFEBEEF);
+        var S1P = [];
+        for (var _i = 0; _i < 60; _i++) {
+          S1P.push({
+            x: rng1() * 1080,
+            y: rng1() * 1920,
+            vy: 0.8 + rng1() * 2.4,
+            r: 1 + rng1() * 2,
+            alpha: 0.2 + rng1() * 0.5,
+            cyan: rng1() > 0.7
+          });
+        }
+
+        function drawS1(t) {
+          var cv = document.getElementById("s1-canvas");
+          var cx = cv.getContext("2d");
+          cx.clearRect(0, 0, 1080, 1920);
+          for (var i = 0; i < S1P.length; i++) {
+            var p = S1P[i];
+            var y = (p.y + p.vy * t * 60) % 1920;
+            var col = p.cyan ? "rgba(0,255,229," : "rgba(255,45,122,";
+            cx.beginPath();
+            cx.arc(p.x, y, p.r, 0, 6.2832);
+            cx.fillStyle = col + p.alpha + ")";
+            cx.fill();
+            cx.beginPath();
+            cx.moveTo(p.x, y);
+            cx.lineTo(p.x, y + 12 + p.r * 4);
+            cx.strokeStyle = col + (p.alpha * 0.6) + ")";
+            cx.lineWidth = p.r * 0.6;
+            cx.stroke();
+          }
+        }
+
+        /* ─── Scene 4 particle data ─── */
+        var rng4 = mulberry32(0xDEADF00D);
+        var S4P = [];
+        for (var _j = 0; _j < 80; _j++) {
+          S4P.push({
+            x: rng4() * 1080,
+            y: rng4() * 1920,
+            vy: -(0.5 + rng4() * 1.5),
+            vx: (rng4() - 0.5) * 0.8,
+            r: 1.5 + rng4() * 3,
+            alpha: 0.15 + rng4() * 0.4,
+            purple: rng4() > 0.5
+          });
+        }
+
+        function drawS4(t) {
+          var cv = document.getElementById("s4-canvas");
+          var cx = cv.getContext("2d");
+          cx.clearRect(0, 0, 1080, 1920);
+          for (var i = 0; i < S4P.length; i++) {
+            var p = S4P[i];
+            var y = ((p.y + p.vy * t * 60) % 1920 + 1920) % 1920;
+            var x = ((p.x + p.vx * t * 60) % 1080 + 1080) % 1080;
+            cx.beginPath();
+            cx.arc(x, y, p.r, 0, 6.2832);
+            cx.fillStyle = p.purple
+              ? "rgba(124,58,237," + p.alpha + ")"
+              : "rgba(0,255,229," + p.alpha + ")";
+            cx.fill();
+          }
+        }
+
+        /* Draw initial frames so canvases are not blank on first seek */
+        drawS1(0);
+        drawS4(0);
+
+        /* ─── HyperShader init — creates the master GSAP timeline ─── */
+        var tl = HyperShader.init({
+          bgColor: "#050A14",
+          accentColor: "#00FFE5",
+          scenes: ["scene1", "scene2", "scene3", "scene4", "scene5", "scene6", "scene7", "s-end"],
+          transitions: [
+            { time: 5.0,   shader: "chromatic-split",    duration: 0.5  },
+            { time: 11.65, shader: "glitch",              duration: 0.35 },
+            { time: 14.7,  shader: "flash-through-white", duration: 0.3  },
+            { time: 22.3,  shader: "gravitational-lens",  duration: 0.7  },
+            { time: 29.6,                                 duration: 0.4  },
+            { time: 33.5,                                 duration: 0.5  },
+            { time: 37.9,                                 duration: 0.1  },
+          ],
+        });
+
+        window.__timelines["hermes-agent-tiktok"] = tl;
+
+        /* ─── Canvas proxy tweens (must be on tl, not bare gsap.to) ─── */
+        var s1prx = { t: 0 };
+        tl.to(s1prx, { t: 5.5, duration: 5.5, ease: "none",
+          onUpdate: function () { drawS1(s1prx.t); }
+        }, 0);
+
+        var s4prx = { t: 0 };
+        tl.to(s4prx, { t: 8, duration: 8, ease: "none",
+          onUpdate: function () { drawS4(s4prx.t); }
+        }, 15);
+
+        /* ─── Ambient background animations (finite repeats only) ─── */
+        tl.to(".s1-glow-outer", {
+          scale: 1.12, opacity: 0.6, duration: 1.5, ease: "sine.inOut", yoyo: true, repeat: 2
+        }, 0);
+        tl.to(".s1-glow-inner", {
+          scale: 1.08, duration: 2.0, ease: "sine.inOut", yoyo: true, repeat: 1
+        }, 0.5);
+        tl.fromTo(".s1-scanline", { top: "10%" }, { top: "90%", duration: 4.5, ease: "none" }, 0.5);
+        tl.to(".s4-purple-glow", {
+          scale: 1.15, opacity: 0.7, duration: 2.0, ease: "sine.inOut", yoyo: true, repeat: 3
+        }, 15);
+        tl.to(".s4-cyan-glow", {
+          scale: 1.1, duration: 2.5, ease: "sine.inOut", yoyo: true, repeat: 2
+        }, 15.5);
+        tl.to(".s5-feature-card", {
+          borderColor: "rgba(0,255,229,0.35)",
+          duration: 1.5, ease: "sine.inOut", yoyo: true, repeat: 3, stagger: 0.5
+        }, 24);
+
+        /* ════════════════════════════════════════
+           SCENE 1 ENTRANCES — HOOK
+        ════════════════════════════════════════ */
+        tl.fromTo(".s1-eyebrow",
+          { y: -50, opacity: 0, letterSpacing: "0.4em" },
+          { y: 0, opacity: 1, letterSpacing: "0.12em", duration: 0.5, ease: "expo.out" },
+          0.15);
+        tl.fromTo(".s1-headline",
+          { clipPath: "inset(0 100% 0 0)", x: -40, opacity: 0 },
+          { clipPath: "inset(0 0% 0 0)", x: 0, opacity: 1, duration: 0.7, ease: "power3.out" },
+          0.35);
+        tl.fromTo(".s1-sub",
+          { y: 40, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.8, ease: "sine.inOut" },
+          0.9);
+
+        /* ════════════════════════════════════════
+           SCENE 2 ENTRANCES — PROBLEMS
+        ════════════════════════════════════════ */
+        tl.fromTo("#scene2 .s2-header",
+          { x: -80, opacity: 0 },
+          { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" },
+          5.7);
+        tl.fromTo("#scene2 .s2-rule",
+          { width: 0 },
+          { width: 280, duration: 0.6, ease: "expo.out" },
+          5.95);
+        tl.fromTo("#s2-p1",
+          { x: -60, opacity: 0 },
+          { x: 0, opacity: 1, duration: 0.55, ease: "power2.out" },
+          6.5);
+        tl.fromTo("#s2-p2",
+          { x: -60, opacity: 0 },
+          { x: 0, opacity: 1, duration: 0.55, ease: "power3.out" },
+          8.0);
+        tl.fromTo("#s2-p3",
+          { x: -60, opacity: 0 },
+          { x: 0, opacity: 1, duration: 0.55, ease: "expo.out" },
+          9.5);
+        tl.fromTo("#scene2 .s2-mono-label",
+          { opacity: 0 },
+          { opacity: 1, duration: 0.4, ease: "sine.inOut" },
+          11.0);
+
+        /* ════════════════════════════════════════
+           SCENE 3 ENTRANCES — PIVOT
+        ════════════════════════════════════════ */
+        tl.fromTo("#scene3 .s3-pre",
+          { opacity: 0, y: 20 },
+          { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" },
+          12.0);
+        tl.fromTo("#scene3 .s3-statement",
+          { scale: 1.3, opacity: 0 },
+          { scale: 1.0, opacity: 1, duration: 0.6, ease: "power4.out" },
+          12.2);
+        tl.fromTo("#scene3 .s3-line",
+          { width: 0 },
+          { width: 320, duration: 0.5, ease: "expo.out" },
+          12.7);
+
+        /* ════════════════════════════════════════
+           SCENE 4 ENTRANCES — HERMES REVEAL
+        ════════════════════════════════════════ */
+        tl.fromTo(".s4-ai-badge",
+          { scale: 0, opacity: 0 },
+          { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2.5)" },
+          15.1);
+        var LETTERS = ["#s4-h","#s4-e","#s4-r","#s4-m","#s4-e2","#s4-s"];
+        var LDELAYS  = [0, 0.07, 0.13, 0.18, 0.23, 0.27];
+        for (var li = 0; li < LETTERS.length; li++) {
+          tl.fromTo(LETTERS[li],
+            { y: 120, scale: 0.6, opacity: 0 },
+            { y: 0, scale: 1.0, opacity: 1, duration: 0.65, ease: "expo.out" },
+            15.5 + LDELAYS[li]);
+        }
+        tl.fromTo(".s4-tagline",
+          { y: 50, opacity: 0 },
+          { y: 0, opacity: 1, duration: 1.0, ease: "sine.inOut" },
+          16.5);
+        tl.fromTo(".s4-data-line",
+          { opacity: 0, letterSpacing: "0.4em" },
+          { opacity: 1, letterSpacing: "0.12em", duration: 0.8, ease: "power2.out" },
+          17.2);
+
+        /* ════════════════════════════════════════
+           SCENE 5 ENTRANCES — FEATURES
+        ════════════════════════════════════════ */
+        tl.fromTo("#scene5 .s5-header",
+          { x: -60, opacity: 0 },
+          { x: 0, opacity: 1, duration: 0.45, ease: "power3.out" },
+          23.1);
+        tl.fromTo("#scene5 .s5-rule",
+          { width: 0 },
+          { width: 240, duration: 0.5, ease: "expo.out" },
+          23.4);
+        tl.fromTo("#s5-f1",
+          { x: 100, scale: 0.92, opacity: 0 },
+          { x: 0, scale: 1.0, opacity: 1, duration: 0.6, ease: "power3.out" },
+          23.8);
+        tl.fromTo("#s5-f2",
+          { x: 100, scale: 0.92, opacity: 0 },
+          { x: 0, scale: 1.0, opacity: 1, duration: 0.6, ease: "expo.out" },
+          25.0);
+        tl.fromTo("#s5-f3",
+          { x: 100, scale: 0.92, opacity: 0 },
+          { x: 0, scale: 1.0, opacity: 1, duration: 0.6, ease: "power2.out" },
+          26.2);
+
+        /* ════════════════════════════════════════
+           SCENE 6 ENTRANCES — RESULTS
+        ════════════════════════════════════════ */
+        tl.fromTo("#scene6 .s6-header",
+          { y: -40, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.4, ease: "power2.out" },
+          30.1);
+        tl.fromTo("#s6-stat1",
+          { scale: 2, opacity: 0 },
+          { scale: 1, opacity: 1, duration: 0.5, ease: "power4.out" },
+          30.4);
+        tl.fromTo("#s6-stat2",
+          { scale: 2, opacity: 0 },
+          { scale: 1, opacity: 1, duration: 0.5, ease: "expo.out" },
+          31.0);
+        tl.fromTo("#s6-stat3",
+          { scale: 2, opacity: 0 },
+          { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(1.5)" },
+          31.6);
+        tl.fromTo("#scene6 .s6-source-label",
+          { opacity: 0 },
+          { opacity: 1, duration: 0.4, ease: "sine.inOut" },
+          32.4);
+
+        /* ════════════════════════════════════════
+           SCENE 7 ENTRANCES — CTA (final scene)
+        ════════════════════════════════════════ */
+        tl.fromTo("#scene7 .s7-eyebrow",
+          { y: -30, opacity: 0, letterSpacing: "0.5em" },
+          { y: 0, opacity: 1, letterSpacing: "0.15em", duration: 0.5, ease: "power3.out" },
+          34.1);
+        tl.fromTo("#scene7 .s7-headline",
+          { y: 60, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.8, ease: "sine.inOut" },
+          34.4);
+        tl.fromTo("#scene7 .s7-cta-box",
+          { scale: 0.85, opacity: 0 },
+          { scale: 1.0, opacity: 1, duration: 0.55, ease: "back.out(1.8)" },
+          35.2);
+        tl.fromTo("#scene7 .s7-sub",
+          { opacity: 0, y: 20 },
+          { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" },
+          35.8);
+
+        /* Fade to black — only permitted on the final scene */
+        tl.to("#s7-blackout", { opacity: 1, duration: 0.8, ease: "power2.in" }, 37.2);
+      </script>
+    </div>
+  </body>
+</html>
